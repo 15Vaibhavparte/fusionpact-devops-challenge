@@ -37,14 +37,12 @@ pipeline{
                         sh '''
                     
                         echo $DOCKER_PASS | docker login -u $DOCKER_USER -p $DOCKER_PASS
-
-                        // Tag the images with the build number and latest tag    
+ 
                         docker tag fpact-frontend:${BUILD_NUMBER} $dockerhub_user/fpact-frontend:${BUILD_NUMBER}
                         docker tag fpact-frontend:${BUILD_NUMBER} $dockerhub_user/fpact-frontend:latest
                         docker tag fpact-backend:${BUILD_NUMBER} $dockerhub_user/fpact-backend:${BUILD_NUMBER}
                         docker tag fpact-backend:${BUILD_NUMBER} $dockerhub_user/fpact-backend:latest
 
-                        // Push the images to Docker Hub       
                         docker push $dockerhub_user/fpact-frontend:${BUILD_NUMBER}
                         docker push $dockerhub_user/fpact-frontend:latest
                         docker push $dockerhub_user/fpact-backend:${BUILD_NUMBER}
