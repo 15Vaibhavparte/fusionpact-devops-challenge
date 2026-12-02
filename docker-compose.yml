@@ -5,7 +5,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: fusionpact-frontend
+    container_name: fpact-frontend
     ports:
       - "8080:80"
     restart: unless-stopped
@@ -14,7 +14,15 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: fusionpact-backend
+    container_name: fpact-backend
     ports:
       - "8000:8000"
+    # Mounted volume for persistent data storage
+    volumes:
+      - backend-data:/app/data
     restart: unless-stopped
+
+# Defined volumes for persistent storage
+volumes:
+  backend-data:
+    
