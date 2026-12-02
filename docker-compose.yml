@@ -2,6 +2,7 @@ version: "3.9"
 
 services:
   frontend:
+    image: fpact-frontend:latest
     build:
       context: ./frontend
       dockerfile: Dockerfile
@@ -11,6 +12,7 @@ services:
     restart: unless-stopped
 
   backend:
+    image: fpact-backend:latest
     build:
       context: ./backend
       dockerfile: Dockerfile
