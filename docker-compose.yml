@@ -19,7 +19,7 @@ services:
       - "8000:8000"
     # Mounted volume for persistent data storage
     volumes:
-      - backend-data:/app/data
+      - backend-data:/app/app/data
     restart: unless-stopped
 
 # Defined volumes for persistent storage
